@@ -1581,6 +1581,14 @@ html.mc-embed .mc-exam-app>header,
 html.mc-embed #mobileMenu,html.mc-embed .mct-menu,
 html.mc-embed #mobileMenuOverlay{display:none!important}
 html.mc-embed{--header-h:0px!important;scroll-padding-top:14px}
+/* Depois de o blog ajustar a altura, o iframe deixa de ter scroll próprio */
+html.mc-embed.mc-altura-ok, html.mc-embed.mc-altura-ok body{overflow:hidden}
+/* Alinhamento com o template: a largura e as margens são as da página do blog */
+html.mc-embed, html.mc-embed body{scrollbar-width:none!important;min-height:0!important;height:auto!important}
+html.mc-embed::-webkit-scrollbar, html.mc-embed body::-webkit-scrollbar{display:none!important;width:0!important}
+html.mc-embed body{display:flow-root}
+html.mc-embed .mc-exam-app{min-height:0!important}
+html.mc-embed .mc-exam-app .mc-sim-container{max-width:none;padding-left:0;padding-right:0;padding-bottom:0}
 /* Permite que o deslize dentro do iframe passe para a página do blog */
 html.mc-embed:not(.mc-scroll-bloqueado), html.mc-embed body:not(.mc-scroll-bloqueado){overscroll-behavior:auto!important}
 html.mc-embed .mc-exam-app{padding-top:0!important}
@@ -3696,10 +3704,13 @@ renderHome();
 (function(){
   if(window.self === window.top) return; // só corre dentro de um iframe
   function enviarAltura(){
-    const altura = document.documentElement.scrollHeight;
+    const altura = Math.max(520, Math.ceil(document.body.getBoundingClientRect().height));
     window.parent.postMessage({ tipo: "simuladorMozCarreirasAltura", altura: altura }, "*");
   }
-  window.addEventListener("load", enviarAltura);
+  window.addEventListener("message", (e) => {
+    if(e.source === window.parent && e.data && e.data.tipo === "mcAlturaAplicada") document.documentElement.classList.add("mc-altura-ok");
+  });
+  window.addEventListener("load", () => { enviarAltura(); [500,1500,3000].forEach(t => setTimeout(enviarAltura, t)); });
   let pendenteRAF2 = null;
   new ResizeObserver(() => {
     if(pendenteRAF2) return;
