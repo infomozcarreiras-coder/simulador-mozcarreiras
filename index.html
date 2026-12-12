@@ -1581,6 +1581,8 @@ html.mc-embed .mc-exam-app>header,
 html.mc-embed #mobileMenu,html.mc-embed .mct-menu,
 html.mc-embed #mobileMenuOverlay{display:none!important}
 html.mc-embed{--header-h:0px!important;scroll-padding-top:14px}
+/* Permite que o deslize dentro do iframe passe para a página do blog */
+html.mc-embed:not(.mc-scroll-bloqueado), html.mc-embed body:not(.mc-scroll-bloqueado){overscroll-behavior:auto!important}
 html.mc-embed .mc-exam-app{padding-top:0!important}
 html.mc-embed .mc-exam-app .barra-progresso-wrap{top:0!important}
 html.mc-embed .mc-exam-app .cronometro{top:10px!important}
